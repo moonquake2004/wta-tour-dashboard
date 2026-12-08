@@ -20,7 +20,7 @@ function setLang(lang) {
 setLang(localStorage.getItem('wta_lang') || 'both');
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  btn.addEventListener('click', () => { setLang(btn.dataset.setLang); route(); });
 });
 
 // Mobile menu

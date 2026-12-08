@@ -96,15 +96,17 @@ export function renderRankingChart(container, seriesList, mode = 'rank', lang = 
     `;
   }).join('');
 
+  const isEn = (document.documentElement.getAttribute('data-lang') || 'both') === 'en';
   const legendHtml = valid.map((s, idx) => {
     const color = s.color || PALETTE[idx % PALETTE.length];
     const last = s.points[s.points.length - 1];
     const rankLabel = s.currentRank ?? last[1];
     const ptsLabel = s.currentPoints !== undefined ? `${Number(s.currentPoints).toLocaleString()} pts` : '';
+    const dispName = isEn ? (s.enName || s.name) : s.name;
     return `
       <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-right:14px;">
         <span style="width:10px;height:10px;border-radius:50%;background:${color};"></span>
-        <strong style="color:var(--text-hi)">${s.name}</strong>
+        <strong style="color:var(--text-hi)">${dispName}</strong>
         <span class="mono" style="color:var(--text-dim)">#${rankLabel}${ptsLabel ? ' · ' + ptsLabel : ''}</span>
       </span>
     `;
@@ -216,12 +218,13 @@ export function renderRadarChart(axes, color = '#d8f236', compareAxes = null, co
     `;
   };
 
+  const isEnRadar = (document.documentElement.getAttribute('data-lang') || 'both') === 'en';
   const labels = axes.map((a, i) => {
     const [x, y] = pt(i, 122);
     const anchor = Math.abs(x - cx) < 16 ? 'middle' : x > cx ? 'start' : 'end';
     return `
       <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" fill="#dce6de" font-size="11.5" font-weight="600">
-        ${a.zh}
+        ${isEnRadar ? a.en : a.zh}
         <tspan x="${x.toFixed(1)}" dy="14" fill="#9db4a6" font-family="JetBrains Mono, monospace" font-size="10">${a.val}</tspan>
       </text>
     `;
