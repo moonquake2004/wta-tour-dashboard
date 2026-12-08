@@ -6,6 +6,7 @@ import {
   computeRadarAxes,
   esc,
   formatScoreChips,
+  getCountryName,
   getPlayerName,
   getTournamentName,
   loadCore,
@@ -125,7 +126,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
         <a href="#player/${idA}" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           ${avatarImg(idA, pA.name, 'avatar avatar-lg')}
           <div class="bi-stack" style="font-weight:700;font-size:17px;color:var(--optic);">${nmA.html}</div>
-          <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pA.rank ?? '—'} · ${esc(pA.country || '')}</div>
+          <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pA.rank ?? '—'} · ${getCountryName(core, pA.country)}</div>
         </a>
 
         <div>
@@ -141,7 +142,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
         <a href="#player/${idB}" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           ${avatarImg(idB, pB.name, 'avatar avatar-lg')}
           <div class="bi-stack" style="font-weight:700;font-size:17px;color:#67b8ff;">${nmB.html}</div>
-          <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pB.rank ?? '—'} · ${esc(pB.country || '')}</div>
+          <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pB.rank ?? '—'} · ${getCountryName(core, pB.country)}</div>
         </a>
       </div>
     </div>

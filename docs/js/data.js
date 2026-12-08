@@ -143,8 +143,11 @@ export function getTournamentName(core, name) {
 }
 
 export function getCountryName(core, code) {
-  const zhC = core?.zh?.countries?.[code];
-  return zhC ? `${zhC} · ${code}` : code || '—';
+  const c = String(code || '').trim();
+  if (!c) return '—';
+  const zhC = core?.zh?.countries?.[c];
+  if (zhC && zhC !== c) return bi(zhC, c);
+  return `<span>${esc(c)}</span>`;
 }
 
 export function surfaceBadge(sfc) {
@@ -166,10 +169,12 @@ export function levelBadge(lvl) {
 }
 
 export function moveBadge(move) {
-  const m = Number(move || 0);
+  if (move === null || move === undefined || move === '') return `<span class="move-flat">—</span>`;
+  const m = Number(move);
+  if (!Number.isFinite(m)) return `<span class="move-flat">—</span>`;
   if (m > 0) return `<span class="move-up">▲${m}</span>`;
   if (m < 0) return `<span class="move-down">▼${Math.abs(m)}</span>`;
-  return `<span class="move-flat">—</span>`;
+  return `<span class="move-flat" title="本周排名无变化 / No change this week">0</span>`;
 }
 
 // ============================================================================

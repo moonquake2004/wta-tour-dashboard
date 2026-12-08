@@ -3,6 +3,7 @@ import {
   avatarImg,
   bi,
   esc,
+  getCountryName,
   getPlayerName,
   loadCore,
   loadProfiles,
@@ -57,7 +58,10 @@ export async function renderRankings(root) {
         <input id="rkSearch" class="input-control" type="text" placeholder="${'搜索姓名 / 中文名 / 国家…'}" style="min-width:220px;flex:1;" />
         <select id="rkCountry" class="select-control">
           <option value="ALL">全部国家/地区 · All Countries</option>
-          ${countries.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+          ${countries.map((c) => {
+            const zhC = core.zh?.countries?.[c];
+            return `<option value="${esc(c)}">${esc(zhC ? `${zhC} · ${c}` : c)}</option>`;
+          }).join('')}
         </select>
         <div class="chip-group">
           <button type="button" class="chip-btn active" data-move="ALL">${bi('全部', 'All')}</button>
@@ -156,7 +160,8 @@ export async function renderRankings(root) {
       if (moveFilter === 'DOWN' && !(p.move < 0)) return false;
       if (q) {
         const zh = (core.zh?.players?.[String(p.id)] || '').toLowerCase();
-        if (!p.name.toLowerCase().includes(q) && !zh.includes(q) && !String(p.country || '').toLowerCase().includes(q)) {
+        const zhC = (core.zh?.countries?.[p.country] || '').toLowerCase();
+        if (!p.name.toLowerCase().includes(q) && !zh.includes(q) && !String(p.country || '').toLowerCase().includes(q) && !zhC.includes(q)) {
           return false;
         }
       }
@@ -184,7 +189,7 @@ export async function renderRankings(root) {
               <span class="bi-stack">${nm.html}</span>
             </a>
           </td>
-          <td><span class="pill pill-neutral">${esc(p.country)}</span></td>
+          <td><span class="pill pill-neutral">${getCountryName(core, p.country)}</span></td>
           <td>${moveBadge(p.move)}</td>
           <td class="mono" style="text-align:right;font-weight:600;color:var(--text-hi)">${num(p.points)}</td>
           <td class="mono" style="text-align:right;color:var(--optic);font-weight:600;">${money(p.ytdPrize)}</td>

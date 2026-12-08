@@ -56,7 +56,7 @@ export async function renderPlayers(root, playerId = null) {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
             <span class="pill pill-gold">WTA #${rankObj?.rank ?? bio?.sglRank ?? '—'}</span>
             ${rankObj ? moveBadge(rankObj.move) : ''}
-            <span class="pill pill-neutral">${esc(getCountryName(core, bio?.country || rankObj?.country))}</span>
+            <span class="pill pill-neutral">${getCountryName(core, bio?.country || rankObj?.country)}</span>
           </div>
           <h1 class="section-title" style="font-size:28px;">${nm.html}</h1>
           <div class="section-sub" style="margin-top:4px;">
@@ -345,7 +345,8 @@ function renderDirectory(root, core, profiles, players) {
       if (handFilter !== 'ALL' && !String(bio?.hand || '').includes(handFilter)) return false;
       if (query) {
         const zh = (core.zh?.players?.[String(p.id)] || '').toLowerCase();
-        if (!p.name.toLowerCase().includes(query) && !zh.includes(query) && !String(p.country || '').toLowerCase().includes(query)) return false;
+        const zhC = (core.zh?.countries?.[p.country] || '').toLowerCase();
+        if (!p.name.toLowerCase().includes(query) && !zh.includes(query) && !String(p.country || '').toLowerCase().includes(query) && !zhC.includes(query)) return false;
       }
       return true;
     }).slice(0, 80);
@@ -359,7 +360,7 @@ function renderDirectory(root, core, profiles, players) {
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
               <span class="mono" style="font-size:12px;font-weight:700;color:var(--gold)">#${p.rank}</span>
-              <span class="mono" style="font-size:11px;color:var(--text-mute)">${esc(p.country)}</span>
+              <span class="mono" style="font-size:11px;color:var(--text-mute)">${getCountryName(core, p.country)}</span>
             </div>
             <div class="bi-stack" style="font-weight:700;color:var(--text-hi);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${nm.html}</div>
             <div style="font-size:11.5px;color:var(--text-dim);">${num(p.points)} pts · ${bio?.sglCareerTitles ?? 0} ${bi('冠', 'titles')}</div>
