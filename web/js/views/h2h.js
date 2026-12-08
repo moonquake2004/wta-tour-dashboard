@@ -124,7 +124,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
       <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;text-align:center;">
         <a href="#player/${idA}" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           ${avatarImg(idA, pA.name, 'avatar avatar-lg')}
-          <div style="font-weight:700;font-size:17px;color:var(--optic);">${nmA.zh}</div>
+          <div class="bi-stack" style="font-weight:700;font-size:17px;color:var(--optic);">${nmA.html}</div>
           <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pA.rank ?? '—'} · ${esc(pA.country || '')}</div>
         </a>
 
@@ -140,7 +140,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
 
         <a href="#player/${idB}" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           ${avatarImg(idB, pB.name, 'avatar avatar-lg')}
-          <div style="font-weight:700;font-size:17px;color:#67b8ff;">${nmB.zh}</div>
+          <div class="bi-stack" style="font-weight:700;font-size:17px;color:#67b8ff;">${nmB.html}</div>
           <div class="mono" style="font-size:12px;color:var(--text-dim);">#${pB.rank ?? '—'} · ${esc(pB.country || '')}</div>
         </a>
       </div>
@@ -191,7 +191,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
             <tbody>
               ${meetings.map((m) => {
                 const winnerId = String(m.w) === String(idA) ? idA : String(m.w) === String(idB) ? idB : (String(m.w) === 'a' ? rec.a : rec.b);
-                const wName = String(winnerId) === String(idA) ? nmA.zh : nmB.zh;
+                const wNameHtml = String(winnerId) === String(idA) ? nmA.html : nmB.html;
                 const wColor = String(winnerId) === String(idA) ? 'var(--optic)' : '#67b8ff';
                 return `
                   <tr>
@@ -199,7 +199,7 @@ async function renderMatchup(stage, core, profiles, h2hData, idA, idB) {
                     <td>${getTournamentName(core, m.t)}</td>
                     <td>${surfaceBadge(m.s || m.sfc)}</td>
                     <td class="mono" style="font-size:12px;">${esc(m.r)}</td>
-                    <td><span class="winner-highlight" style="border-left-color:${wColor};">✓ ${esc(wName)}</span></td>
+                    <td><span class="winner-highlight" style="border-left-color:${wColor};">✓ ${wNameHtml}</span></td>
                     <td>${formatScoreChips(m.sc, true)}</td>
                   </tr>
                 `;

@@ -156,7 +156,7 @@ export async function renderOverview(root) {
                 <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
                   ${avatarImg(ev.champion.id, ev.champion.name)}
                   <div style="min-width:0;">
-                    <a href="#player/${ev.champion.id}" style="font-weight:700;color:var(--text-hi);font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏆 ${cName.zh}</a>
+                    <a href="#player/${ev.champion.id}" class="bi-stack" style="font-weight:700;color:var(--text-hi);font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏆 ${cName.html}</a>
                     <span class="mono" style="font-size:11px;color:var(--text-dim)">${esc(ev.start || '')}</span>
                   </div>
                 </div>

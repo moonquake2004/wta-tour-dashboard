@@ -14,6 +14,21 @@ import {
   num,
 } from '../data.js';
 
+const WTA_BOARD_ZH = {
+  aces: 'Ace 球总数榜',
+  doubleFaults: '双误榜',
+  firstServePct: '一发成功率榜',
+  firstServeWonPct: '一发得分率榜',
+  secondServeWonPct: '二发得分率榜',
+  serviceGamesWonPct: '保发率榜',
+  returnGamesWonPct: '破发率榜',
+  returnPointsWonPct: '接发得分率榜',
+  breakPointsSavedPct: '挽救破发点率榜',
+  breakPointsConvertedPct: '破发点兑现率榜',
+  totalPointsWonPct: '总得分率榜',
+  servicePointsWonPct: '发球得分率榜',
+};
+
 export async function renderAnalytics(root) {
   const core = await loadCore();
   const { leaderboards } = core;
@@ -66,11 +81,9 @@ export async function renderAnalytics(root) {
                 <span style="display:flex;align-items:center;gap:8px;min-width:0;">
                   <span class="mono" style="width:20px;color:${i < 3 ? color : 'var(--text-mute)'};font-weight:700;">${i + 1}</span>
                   ${avatarImg(r.id, r.name)}
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.zh}</span>
+                  <span class="bi-stack" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.html}</span>
                 </span>
-                <span class="mono" style="font-size:12.5px;color:var(--text-hi);white-space:nowrap;">
-                  ${r.pct.toFixed(1)}% <span style="color:var(--text-mute);font-size:11px;">(${r.w}-${r.l})</span>
-                </span>
+                <span class="mono" style="font-size:12.5px;color:var(--text-hi);white-space:nowrap;">${r.pct.toFixed(1)}% <span style="color:var(--text-mute);font-size:11px;">(${r.w}-${r.l})</span></span>
               </a>
             `;
           }).join('')}
@@ -102,9 +115,9 @@ export async function renderAnalytics(root) {
                 <span style="display:flex;align-items:center;gap:8px;min-width:0;">
                   <span class="mono" style="width:20px;color:${i < 3 ? color : 'var(--text-mute)'};font-weight:700;">${i + 1}</span>
                   ${avatarImg(r.id, r.name)}
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.zh}</span>
+                  <span class="bi-stack" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.html}</span>
                 </span>
-                <span class="mono" style="font-size:12.5px;color:var(--text-hi);white-space:nowrap;">${esc(r.label)}</span>
+                <span class="mono" style="font-size:12.5px;color:var(--text-hi);white-space:nowrap;">${key === 'bagels' ? `${r.val} ${bi('颗蛋', 'bagels')}` : esc(r.label)}</span>
               </a>
             `;
           }).join('')}
@@ -137,7 +150,7 @@ export async function renderAnalytics(root) {
                   <span style="display:flex;align-items:center;gap:8px;min-width:0;">
                     <span class="mono" style="width:22px;color:${i < 3 ? color : 'var(--text-mute)'};font-weight:700;">${i + 1}</span>
                     ${avatarImg(r.id, r.name)}
-                    <span style="font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(nm.zh)}</span>
+                    <span class="bi-stack" style="font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${nm.html}</span>
                   </span>
                   <span class="mono" style="font-weight:700;color:${color};font-size:13.5px;">$${val.toLocaleString('en-US')}</span>
                 </div>
@@ -184,7 +197,7 @@ export async function renderAnalytics(root) {
                   return `
                     <tr>
                       <td class="mono" style="font-weight:700;color:${i < 5 ? 'var(--danger)' : 'var(--text-dim)'}">${i + 1}</td>
-                      <td><a href="#player/${r.id}" class="player-link">${avatarImg(r.id, r.name)}<span>${esc(nm.zh)}</span></a></td>
+                      <td><a href="#player/${r.id}" class="player-link bi-stack">${avatarImg(r.id, r.name)}<span>${nm.html}</span></a></td>
                       <td class="mono">#${r.rank}</td>
                       <td class="mono" style="color:var(--gold);font-weight:700;">-${num(r.defending)}</td>
                       <td class="mono" style="color:${r.pctOfTotal >= 15 ? 'var(--danger)' : 'var(--text-dim)'}">${r.pctOfTotal.toFixed(1)}%</td>
@@ -231,7 +244,7 @@ export async function renderAnalytics(root) {
                   return `
                     <tr>
                       <td class="mono" style="font-weight:700;color:${i < 5 ? 'var(--optic)' : 'var(--text-dim)'}">${i + 1}</td>
-                      <td><a href="#player/${r.id}" class="player-link">${avatarImg(r.id, r.name)}<span>${esc(nm.zh)} <span class="mono" style="font-size:11px;color:var(--text-mute)">#${r.rank}</span></span></a></td>
+                      <td><a href="#player/${r.id}" class="player-link">${avatarImg(r.id, r.name)}<span class="bi-stack">${nm.html} <span class="mono" style="font-size:11px;color:var(--text-mute)">#${r.rank}</span></span></a></td>
                       <td class="mono" style="font-size:15px;font-weight:700;color:var(--optic)">${r.formScore}</td>
                       <td>
                         <div style="display:flex;gap:3px;">
@@ -255,7 +268,7 @@ export async function renderAnalytics(root) {
       body.innerHTML = `<div class="grid-3">${boards.map((b) => `
         <div class="card">
           <div class="section-head" style="margin-bottom:10px;">
-            <h3 style="font-size:15.5px;color:var(--text-hi);">${esc(b.label)}</h3>
+            <h3 style="font-size:15.5px;color:var(--text-hi);">${bi(WTA_BOARD_ZH[b.key] || b.label, b.label)}</h3>
             <span class="mono" style="font-size:11px;color:var(--text-mute)">${esc(b.unit || '')}</span>
           </div>
           ${(b.rows || []).slice(0, 10).map((r, i) => {
@@ -266,7 +279,7 @@ export async function renderAnalytics(root) {
                 <span style="display:flex;align-items:center;gap:8px;min-width:0;">
                   <span class="mono" style="width:20px;color:${i < 3 ? 'var(--gold)' : 'var(--text-mute)'};font-weight:700;">${i + 1}</span>
                   ${avatarImg(r.id, r.name)}
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.zh}</span>
+                  <span class="bi-stack" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.html}</span>
                 </span>
                 <span class="mono" style="font-size:13px;color:var(--optic);font-weight:600;">${valStr}</span>
               </a>
@@ -296,7 +309,7 @@ export async function renderAnalytics(root) {
                 <span style="display:flex;align-items:center;gap:8px;min-width:0;">
                   <span class="mono" style="width:20px;color:${i < 3 ? 'var(--gold)' : 'var(--text-mute)'};font-weight:700;">${i + 1}</span>
                   ${avatarImg(r.id, r.name)}
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.zh}</span>
+                  <span class="bi-stack" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;">${nm.html}</span>
                 </span>
                 <span class="mono" style="font-size:13px;color:var(--gold);font-weight:600;">${fmt(r)}</span>
               </a>

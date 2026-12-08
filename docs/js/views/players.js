@@ -199,8 +199,8 @@ export async function renderPlayers(root, playerId = null) {
                   <td>${surfaceBadge(m.sfc)}</td>
                   <td class="mono" style="font-size:12px;">${esc(m.r)}</td>
                   <td>
-                    <a href="#player/${m.oid}" class="player-link" style="font-weight:500;">
-                      ${oppName.zh}
+                    <a href="#player/${m.oid}" class="player-link bi-stack" style="font-weight:500;">
+                      ${oppName.html}
                       ${m.orank && m.orank < 9999 ? `<span class="mono" style="font-size:11px;color:var(--text-mute)">(#${m.orank})</span>` : ''}
                     </a>
                   </td>
@@ -299,7 +299,7 @@ function renderDirectory(root, core, profiles, players) {
               <span class="mono" style="font-size:12px;font-weight:700;color:var(--gold)">#${p.rank}</span>
               <span class="mono" style="font-size:11px;color:var(--text-mute)">${esc(p.country)}</span>
             </div>
-            <div style="font-weight:700;color:var(--text-hi);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${nm.zh}</div>
+            <div class="bi-stack" style="font-weight:700;color:var(--text-hi);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${nm.html}</div>
             <div style="font-size:11.5px;color:var(--text-dim);">${num(p.points)} pts · ${bio?.sglCareerTitles ?? 0} ${bi('冠', 'titles')}</div>
           </div>
         </a>

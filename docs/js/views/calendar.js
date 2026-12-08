@@ -26,8 +26,8 @@ export async function renderCalendar(root) {
         <p class="section-sub">${bi('支持 2026 完整赛季与 2027 新赛季切换；点击任意已录入签表的赛事卡片，即可查看树状晋级图与爆冷提示', 'Switch between 2026 & 2027 seasons; click any event to explore the visual bracket tree & upsets')}</p>
       </div>
       <div class="season-switch" id="calSeasonSwitch">
-        <button type="button" class="season-btn active" data-cal-yr="2026">2026 赛季</button>
-        <button type="button" class="season-btn" data-cal-yr="2027">2027 新赛季</button>
+        <button type="button" class="season-btn active" data-cal-yr="2026">${bi('2026 赛季', '2026')}</button>
+        <button type="button" class="season-btn" data-cal-yr="2027">${bi('2027 新赛季', '2027')}</button>
       </div>
     </div>
 
@@ -93,7 +93,7 @@ export async function renderCalendar(root) {
             ` : ''}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);font-size:12px;">
-            <span>${champ ? `🏆 <strong style="color:var(--gold)">${esc(champ.zh)}</strong>` : `<span style="color:var(--text-mute)">${ev.drawSize || 32} Draw</span>`}</span>
+            <span>${champ ? `🏆 <strong style="color:var(--gold)">${champ.html}</strong>` : `<span style="color:var(--text-mute)">${ev.drawSize || 32} Draw</span>`}</span>
             <span style="color:var(--optic);font-weight:600;">${ev.status === 'future' ? bi('待抽签 / 详情 →', 'Pre-Draw →') : bi('查看签表 →', 'Draw →')}</span>
           </div>
         </div>
