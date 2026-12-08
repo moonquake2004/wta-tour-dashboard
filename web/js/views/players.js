@@ -105,6 +105,14 @@ export async function renderPlayers(root, playerId = null) {
       <div id="playerHistoryChart"></div>
     </section>
 
+    <section class="card" style="margin-bottom:18px;">
+      <div class="section-head">
+        <h2 class="section-title" style="font-size:18px;">${bi('🏆 冠军荣誉墙与大满贯战绩 (2023–2026 明细)', 'Titles & Grand Slam Honours (2023–2026)')}</h2>
+        <span class="pill pill-gold">${bi(`生涯总计 ${num(bio?.sglCareerTitles)} 冠`, `${num(bio?.sglCareerTitles)} Career Titles`)}</span>
+      </div>
+      <div id="playerTitlesBox"><div class="boot-skeleton" style="padding:24px;"><div class="spinner"></div></div></div>
+    </section>
+
     <section class="card">
       <div class="section-head">
         <h2 class="section-title" style="font-size:18px;">${bi('比赛日志 (2023 至今)', 'Match Log (2023–Present)')}</h2>
@@ -125,6 +133,60 @@ export async function renderPlayers(root, playerId = null) {
   const mlog = (allMatches[pid] || []).slice().sort((a, b) => String(b.d || '').localeCompare(String(a.d || '')));
   const analytics = analyzeMatchLog(mlog, core.season);
   const axes = computeRadarAxes(stat, analytics);
+
+  // Render Titles & Grand Slam Honours from Final wins
+  const titlesBox = document.getElementById('playerTitlesBox');
+  const finalsWon = mlog.filter((m) => String(m.r || '').toUpperCase() === 'F' && m.w === 1);
+  const gsMap = { 'Australian Open': [], 'French Open': [], Wimbledon: [], 'Us Open': [] };
+  for (const m of finalsWon) {
+    if (String(m.lvl || '').toUpperCase() === 'GS') {
+      const key = Object.keys(gsMap).find((k) => k.toLowerCase() === String(m.t || '').toLowerCase());
+      if (key) gsMap[key].push(String(m.d || '').slice(0, 4));
+    }
+  }
+  const gsGrid = `
+    <div class="grid-4" style="margin-bottom:14px;">
+      ${[
+        ['Australian Open', '澳网', 'Australian Open'],
+        ['French Open', '法网', 'Roland Garros'],
+        ['Wimbledon', '温网', 'Wimbledon'],
+        ['Us Open', '美网', 'US Open'],
+      ].map(([k, zh, en]) => {
+        const yrs = gsMap[k] || [];
+        return `
+          <div class="kpi-card" style="--kpi-color:${yrs.length ? 'var(--gold)' : 'var(--border)'}">
+            <div class="kpi-label">${bi(zh, en)} (2023+)</div>
+            <div class="kpi-val" style="color:${yrs.length ? 'var(--gold)' : 'var(--text-mute)'}">${yrs.length}</div>
+            <div class="kpi-sub mono">${yrs.length ? yrs.join(', ') : '—'}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  const titleRows = finalsWon.length ? `
+    <div class="grid-2">
+      ${finalsWon.map((m) => {
+        const isGs = String(m.lvl || '').toUpperCase() === 'GS';
+        const isFinals = String(m.lvl || '').toUpperCase() === 'CH';
+        const oppNm = getPlayerName(core, m.oid, m.o);
+        return `
+          <div class="card card-tight" style="background:var(--bg-2);border-color:${isGs ? 'rgba(229,184,75,0.45)' : 'var(--border)'};box-shadow:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span style="font-weight:700;color:${isGs ? 'var(--gold)' : 'var(--text-hi)'};font-size:14px;">
+                ${isGs ? '🏆 ' : isFinals ? '👑 ' : '🏅 '}${getTournamentName(core, m.t)}
+              </span>
+              <span class="mono" style="font-size:11.5px;color:var(--text-dim);">${esc(m.d)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">
+              <span style="color:var(--text-dim);">vs <a href="#player/${m.oid}" class="bi-stack" style="color:var(--text);font-weight:600;">${oppNm.html}</a></span>
+              <span>${formatScoreChips(m.sc, true)}</span>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : `<p class="section-sub">${bi('2023 年至今暂无巡回赛单打夺冠记录', 'No singles titles captured since 2023')}</p>`;
+  if (titlesBox) titlesBox.innerHTML = gsGrid + titleRows;
 
   document.getElementById('playerRadarBox').innerHTML = renderRadarChart(axes);
 
