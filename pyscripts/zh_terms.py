@@ -225,6 +225,9 @@ PLAYER_ZH = {
     "Valentina Ryser": "瓦伦蒂娜·里泽",
     "Vivian Wolff": "薇薇安·沃尔夫",
     "Savannah Broadus": "萨凡纳·布罗德斯",
+    "Ariana Geerlings": "阿丽亚娜·海尔林斯",
+    "Daria Egorova": "达莉亚·叶戈罗娃",
+    "Gina Feistel": "吉娜·费斯特尔",
 }
 
 # Canonical Chinese names for the events on the WTA calendar, keyed by the

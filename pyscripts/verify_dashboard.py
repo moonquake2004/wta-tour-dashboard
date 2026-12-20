@@ -78,7 +78,9 @@ def main() -> int:
     check("results feed is populated", len(results) >= 200, str(len(results)))
     check("every result has a winner, a loser and a score",
           all(r["winner"].get("id") and r["loser"].get("id") and r["winner"]["id"] != r["loser"]["id"]
-              and re.search(r"\d", r.get("score") or "") for r in results))
+              and (re.search(r"\d", r.get("score") or "")
+                   or (r.get("score") or "").strip().upper() in {"W/O", "WO", "DEF", "RET", "WALKOVER"})
+              for r in results))
     check("results are newest-first", all(results[i - 1]["date"] >= r["date"] for i, r in enumerate(results) if i))
     check("results resolve every player to a name",
           all(not re.match(r"^#\d+$", r["winner"]["name"]) for r in results))
