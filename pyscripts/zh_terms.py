@@ -228,6 +228,8 @@ PLAYER_ZH = {
     "Ariana Geerlings": "阿丽亚娜·海尔林斯",
     "Daria Egorova": "达莉亚·叶戈罗娃",
     "Gina Feistel": "吉娜·费斯特尔",
+    "Sofia Johnson": "索菲亚·约翰逊",
+    "Jenny Lim": "珍妮·林",
 }
 
 # Canonical Chinese names for the events on the WTA calendar, keyed by the
